@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "claude-cost-tracker"
+version = "0.1.0"
+description = "CLI to track and budget your Claude API spend across Anthropic, Claudexia, OpenRouter, and any OpenAI-compatible Claude endpoint."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Claudexia", email = "support@claudexia.tech" }]
+keywords = [
+  "claude", "anthropic", "openai", "ai", "llm", "cost", "budget",
+  "tracker", "cli", "claudexia", "tokens",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Utilities",
+]
+dependencies = [
+  "click>=8.1",
+  "rich>=13.0",
+]
+
+[project.scripts]
+ctrack = "cost_tracker.cli:main"
+claude-cost-tracker = "cost_tracker.cli:main"
+
+[project.urls]
+Homepage = "https://claudexia.tech"
+Repository = "https://github.com/claudexia-api/claude-cost-tracker"
+Issues = "https://github.com/claudexia-api/claude-cost-tracker/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cost_tracker"]
